@@ -117,6 +117,13 @@ export type Certificate = {
 
 export const certificates: Certificate[] = [
   {
+    title: "Suzano - Python Developer",
+    issuer: "DIO · Suzano",
+    date: "2026-11-14",
+    hours: 57,
+    file: "/certificados/dio-suzano-python-developer.pdf",
+  },
+  {
     title: "Formação Java Fundamentals",
     issuer: "DIO",
     date: "2026-10-21",
