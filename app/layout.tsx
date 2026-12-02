@@ -30,7 +30,7 @@ const description =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${profile.name} — Desenvolvedor Web`,
+    default: profile.shortName,
     template: `%s — ${profile.shortName}`,
   },
   description,
