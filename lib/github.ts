@@ -1,4 +1,5 @@
 import { cacheLife, cacheTag } from "next/cache";
+import reserva from "@/content/projetos-reserva.json";
 import { extractFirstParagraph } from "./markdown";
 import { prettifyRepoName } from "./utils";
 
@@ -9,11 +10,15 @@ import { prettifyRepoName } from "./utils";
  * - O resultado inteiro fica em cache (`use cache`) e é revalidado a cada hora.
  * - Defina GITHUB_TOKEN para subir o limite de 60 → 5000 req/h e habilitar
  *   a imagem de preview personalizada do repositório (só disponível via GraphQL).
+ * - Se a API falhar, entra a cópia guardada em content/projetos-reserva.json
+ *   (atualize com: node scripts/atualizar-reserva.mjs).
  */
 
 const GITHUB_USER = "Ryannzadas";
 const PORTFOLIO_TOPIC = "portfolio";
 const README_MAX_CHARS = 60_000;
+/** Servidor em Java que a Vercel não roda: o endereço existe, mas dá 404. */
+const SEM_SITE = new Set(["PokeApi-pokedex"]);
 
 export type Project = {
   id: number;
@@ -34,10 +39,6 @@ export type Project = {
   updatedAt: string;
 };
 
-export type ProjectsResult =
-  | { status: "ok"; projects: Project[] }
-  | { status: "error"; message: string };
-
 type GitHubRepo = {
   id: number;
   name: string;
@@ -53,18 +54,20 @@ type GitHubRepo = {
   owner: { login: string };
 };
 
-function githubHeaders(accept = "application/vnd.github+json"): HeadersInit {
+function githubHeaders(comToken = true): HeadersInit {
   const headers: Record<string, string> = {
-    Accept: accept,
+    Accept: "application/vnd.github+json",
     "X-GitHub-Api-Version": "2022-11-28",
     "User-Agent": "portfolio-ryannzadas",
   };
-  if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  if (comToken && process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   return headers;
 }
 
 async function githubFetch<T>(path: string): Promise<T> {
-  const res = await fetch(`https://api.github.com${path}`, { headers: githubHeaders() });
+  let res = await fetch(`https://api.github.com${path}`, { headers: githubHeaders() });
+  // Token vencido ou revogado não pode derrubar dados que são públicos.
+  if (res.status === 401) res = await fetch(`https://api.github.com${path}`, { headers: githubHeaders(false) });
   if (!res.ok) throw new Error(`GitHub ${res.status} em ${path}`);
   return res.json() as Promise<T>;
 }
@@ -169,7 +172,7 @@ async function toProject(repo: GitHubRepo, customPreview?: string): Promise<Proj
     title: prettifyRepoName(repo.name),
     description,
     url: repo.html_url,
-    homepage: normalizeHomepage(repo.homepage),
+    homepage: SEM_SITE.has(repo.name) ? null : normalizeHomepage(repo.homepage),
     stars: repo.stargazers_count,
     language: repo.language,
     languages,
@@ -185,10 +188,9 @@ async function toProject(repo: GitHubRepo, customPreview?: string): Promise<Proj
 
 /**
  * Projetos do portfólio, em cache.
- * Sucesso → revalida a cada hora. Falha → tenta de novo em poucos minutos
- * (o erro não fica "preso" no cache por uma hora inteira).
+ * Sucesso → revalida a cada hora. Falha → mostra a cópia de reserva e tenta de novo em poucos minutos.
  */
-export async function getPortfolioProjects(): Promise<ProjectsResult> {
+export async function getPortfolioProjects(): Promise<Project[]> {
   "use cache";
   cacheTag("github");
 
@@ -206,12 +208,18 @@ export async function getPortfolioProjects(): Promise<ProjectsResult> {
     );
 
     cacheLife("hours");
-    return { status: "ok", projects };
+    return projects;
   } catch (error) {
     cacheLife("minutes");
     console.error("[github] falha ao buscar projetos:", error);
-    return { status: "error", message: "Não foi possível carregar os projetos do GitHub agora." };
+    return reserva.map((p) => ({
+      ...p,
+      homepage: SEM_SITE.has(p.slug) ? null : p.homepage,
+      title: prettifyRepoName(p.slug),
+      description: p.description ?? `Projeto pessoal em ${p.language ?? "código"}`,
+      readme: null,
+      readmeDir: "",
+      owner: GITHUB_USER,
+    }));
   }
 }
-
-export const githubProfileUrl = `https://github.com/${GITHUB_USER}`;

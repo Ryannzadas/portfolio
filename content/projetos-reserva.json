@@ -1,0 +1,175 @@
+[
+  {
+    "id": 1272339942,
+    "slug": "ruins_of_aether",
+    "description": "Ruins of Aether - A Tale of Lost Worlds | RPG narrativo sombrio no navegador (e no console, em Python)",
+    "url": "https://github.com/Ryannzadas/ruins_of_aether",
+    "homepage": "https://ruins-of-aether-opal.vercel.app",
+    "stars": 0,
+    "language": "TypeScript",
+    "languages": [
+      "TypeScript",
+      "Python",
+      "CSS",
+      "HTML"
+    ],
+    "topics": [
+      "hydra-labs"
+    ],
+    "image": "https://raw.githubusercontent.com/Ryannzadas/ruins_of_aether/master/preview.png",
+    "branch": "master",
+    "updatedAt": "2026-12-26T00:39:08Z"
+  },
+  {
+    "id": 1406398314,
+    "slug": "pokemon-permadeath-updates",
+    "description": null,
+    "url": "https://github.com/Ryannzadas/pokemon-permadeath-updates",
+    "homepage": null,
+    "stars": 0,
+    "language": "JavaScript",
+    "languages": [
+      "JavaScript",
+      "NSIS",
+      "Python",
+      "CSS",
+      "HTML"
+    ],
+    "topics": [],
+    "image": null,
+    "branch": "main",
+    "updatedAt": "2026-12-26T00:38:58Z"
+  },
+  {
+    "id": 993899642,
+    "slug": "PokeApi-pokedex",
+    "description": null,
+    "url": "https://github.com/Ryannzadas/PokeApi-pokedex",
+    "homepage": "https://poke-api-pokedex-three.vercel.app",
+    "stars": 0,
+    "language": "JavaScript",
+    "languages": [
+      "JavaScript",
+      "CSS",
+      "Java",
+      "HTML"
+    ],
+    "topics": [],
+    "image": null,
+    "branch": "main",
+    "updatedAt": "2026-12-26T00:38:56Z"
+  },
+  {
+    "id": 1480859203,
+    "slug": "paletai",
+    "description": "Descreva o clima de um site em português e leve 5 cores com contraste WCAG, par de fontes do Google Fonts, prévia ao vivo em Site e App e código CSS/Tailwind v4.",
+    "url": "https://github.com/Ryannzadas/paletai",
+    "homepage": "https://paletai.vercel.app",
+    "stars": 0,
+    "language": "TypeScript",
+    "languages": [
+      "TypeScript",
+      "CSS",
+      "JavaScript"
+    ],
+    "topics": [
+      "color-palette",
+      "hydra-labs",
+      "nextjs",
+      "tailwindcss"
+    ],
+    "image": "https://raw.githubusercontent.com/Ryannzadas/paletai/main/preview.png",
+    "branch": "main",
+    "updatedAt": "2026-12-26T00:38:53Z"
+  },
+  {
+    "id": 1458200460,
+    "slug": "herois-mcu",
+    "description": "HERÓIS! Fanzine colecionável do MCU em forma de revista em quadrinhos (projeto de fã, Vite + React)",
+    "url": "https://github.com/Ryannzadas/herois-mcu",
+    "homepage": "https://herois-mcu.vercel.app",
+    "stars": 0,
+    "language": "TypeScript",
+    "languages": [
+      "TypeScript",
+      "JavaScript",
+      "CSS",
+      "HTML"
+    ],
+    "topics": [
+      "hydra-labs"
+    ],
+    "image": "https://raw.githubusercontent.com/Ryannzadas/herois-mcu/main/preview.png",
+    "branch": "main",
+    "updatedAt": "2026-12-26T00:38:48Z"
+  },
+  {
+    "id": 1459356557,
+    "slug": "dex-lab",
+    "description": "Dex Lab: montador de time e comparador de Pokémon com dados da PokéAPI. React + React Spring + Tailwind.",
+    "url": "https://github.com/Ryannzadas/dex-lab",
+    "homepage": "https://dex-lab.vercel.app",
+    "stars": 0,
+    "language": "TypeScript",
+    "languages": [
+      "TypeScript",
+      "CSS",
+      "HTML",
+      "JavaScript"
+    ],
+    "topics": [
+      "hydra-labs",
+      "pokeapi",
+      "react",
+      "react-spring",
+      "typescript"
+    ],
+    "image": "https://raw.githubusercontent.com/Ryannzadas/dex-lab/main/preview.png",
+    "branch": "main",
+    "updatedAt": "2026-12-26T00:38:42Z"
+  },
+  {
+    "id": 1480698383,
+    "slug": "agendai",
+    "description": "Agenda online grátis para barbearias e salões: o cliente marca sozinho pelo link e o comprovante chega no WhatsApp.",
+    "url": "https://github.com/Ryannzadas/agendai",
+    "homepage": "https://agendai-br.vercel.app",
+    "stars": 0,
+    "language": "TypeScript",
+    "languages": [
+      "TypeScript",
+      "JavaScript",
+      "PLpgSQL",
+      "CSS"
+    ],
+    "topics": [
+      "agendamento",
+      "hydra-labs",
+      "nextjs",
+      "pwa",
+      "supabase",
+      "typescript"
+    ],
+    "image": "https://raw.githubusercontent.com/Ryannzadas/agendai/master/preview.png",
+    "branch": "master",
+    "updatedAt": "2026-12-26T00:38:37Z"
+  },
+  {
+    "id": 1321977679,
+    "slug": "yugen",
+    "description": null,
+    "url": "https://github.com/Ryannzadas/yugen",
+    "homepage": "https://yugen-chi.vercel.app",
+    "stars": 0,
+    "language": "TypeScript",
+    "languages": [
+      "TypeScript",
+      "CSS",
+      "JavaScript"
+    ],
+    "topics": [],
+    "image": null,
+    "branch": "main",
+    "updatedAt": "2026-10-19T11:50:57Z"
+  }
+]

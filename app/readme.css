@@ -1,0 +1,148 @@
+/* README do GitHub, dentro da janela de detalhes. */
+.readme {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.readme > * + * {
+  margin-top: 1em;
+}
+.readme h1,
+.readme h2,
+.readme h3,
+.readme h4 {
+  color: var(--fg);
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-top: 1.8em;
+}
+.readme h1 {
+  font-size: 1.75rem;
+}
+.readme h2 {
+  font-size: 1.4rem;
+  padding-bottom: 0.4em;
+  border-bottom: 1px solid var(--line);
+}
+.readme h3 {
+  font-size: 1.15rem;
+}
+.readme > :first-child {
+  margin-top: 0;
+}
+.readme a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.readme strong {
+  color: var(--fg);
+}
+.readme ul,
+.readme ol {
+  padding-left: 1.4em;
+}
+.readme ul {
+  list-style: disc;
+}
+.readme ol {
+  list-style: decimal;
+}
+.readme li + li {
+  margin-top: 0.3em;
+}
+.readme li::marker {
+  color: var(--accent);
+}
+.readme img {
+  display: inline-block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+.readme p:has(> img:only-child) img,
+.readme > img {
+  display: block;
+}
+.readme blockquote {
+  border-left: 2px solid var(--accent);
+  padding-left: 1em;
+  font-style: italic;
+}
+.readme hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.readme :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--surface-2);
+  color: var(--fg);
+  padding: 0.15em 0.4em;
+  border-radius: 5px;
+}
+.readme pre {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1em 1.2em;
+  overflow-x: auto;
+}
+.readme table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.readme th,
+.readme td {
+  border: 1px solid var(--line);
+  padding: 0.5em 0.8em;
+  text-align: left;
+}
+.readme th {
+  color: var(--fg);
+  background: var(--surface);
+}
+.readme input[type="checkbox"] {
+  accent-color: var(--accent);
+  margin-right: 0.4em;
+}
+
+/* Realce de sintaxe (highlight.js) usando os tokens do tema */
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-built_in,
+.hljs-literal {
+  color: var(--accent);
+}
+.hljs-string,
+.hljs-attr,
+.hljs-template-tag {
+  color: #34d399;
+}
+:root:not(.dark) .hljs-string,
+:root:not(.dark) .hljs-attr {
+  color: #047857;
+}
+.hljs-number,
+.hljs-title,
+.hljs-title.function_ {
+  color: #f59e0b;
+}
+:root:not(.dark) .hljs-number,
+:root:not(.dark) .hljs-title {
+  color: #b45309;
+}
+.hljs-comment,
+.hljs-quote {
+  color: var(--muted);
+  font-style: italic;
+}

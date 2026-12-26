@@ -8,24 +8,15 @@ export const profile = {
   shortName: "João Ryan",
   initials: "JR",
   location: "Moreno, PE",
-  coordinates: "8.12°S 35.09°W",
-  timezone: "America/Recife",
   email: "joaoryan2005@gmail.com",
   github: "Ryannzadas",
   // Coloque uma foto em /public (ex: /public/joao.jpg) e troque para "/joao.jpg".
   photo: null as string | null,
-  // Funções alternadas pelo efeito de digitação no hero.
-  roles: [
-    "Desenvolvedor Web",
-    "Estudante de Sistemas de Informação",
-    "Entusiasta de Cibersegurança",
-    "Criador de Jogos",
+  tagline: "Construo experiências digitais rápidas, acessíveis e com cuidado nos detalhes.",
+  about: [
+    "Sou formado em Sistemas de Informação pela UNIFACOL e estagiário de TI na Secretaria de Saúde de Moreno.",
+    "Gosto de construir coisas para a web, de entender como sistemas quebram (e como protegê-los) e de criar jogos que contam histórias. Cada projeto aqui é uma desculpa para aprender algo novo.",
   ],
-  tagline:
-    "Construo experiências digitais rápidas, acessíveis e com cuidado nos detalhes.",
-  // Texto do "Sobre mim" — revelado palavra por palavra conforme o scroll.
-  about:
-    "Sou estudante de Sistemas de Informação na UNIFACOL e estagiário de TI na Secretaria de Saúde de Moreno. Gosto de construir coisas para a web, de entender como sistemas quebram — e como protegê-los — e de criar jogos que contam histórias. Cada projeto aqui é uma desculpa para aprender algo novo.",
   interests: ["Desenvolvimento web", "Jogos", "Cibersegurança"],
 };
 
@@ -40,14 +31,83 @@ export const socials = [
 ] as const;
 
 export const navLinks = [
-  { id: "sobre", label: "Sobre" },
   { id: "projetos", label: "Projetos" },
-  { id: "habilidades", label: "Habilidades" },
+  { id: "sobre", label: "Sobre" },
   { id: "trajetoria", label: "Trajetória" },
   { id: "contato", label: "Contato" },
 ] as const;
 
-/** Tecnologias exibidas no marquee e no grid de habilidades. */
+export type Destaque = {
+  /** Nome do repositório no GitHub (liga o card ao README). */
+  slug: string;
+  titulo: string;
+  resumo: string;
+  feitos: string[];
+  site: string;
+  capa: string;
+  /** Cor do painel e se o texto em cima dele é claro. */
+  fundo: string;
+  claro?: boolean;
+};
+
+/** Projetos grandes da página inicial, na ordem em que aparecem. */
+export const destaques: Destaque[] = [
+  {
+    slug: "agendai",
+    titulo: "Agendaí",
+    resumo: "Agenda online para barbearias e salões. O cliente marca sozinho pelo link, sem criar conta.",
+    feitos: [
+      "Página própria para cada estabelecimento, com vários profissionais",
+      "Comprovante que abre pronto no WhatsApp",
+      "Login, permissões no banco e testes de ponta a ponta",
+    ],
+    site: "https://agendai-br.vercel.app",
+    capa: "/capas/agendai.webp",
+    fundo: "#ffdccb",
+  },
+  {
+    slug: "dex-lab",
+    titulo: "Dex Lab",
+    resumo: "Montador de times Pokémon que mostra fraquezas, coberturas e quais lutas vão ser difíceis.",
+    feitos: [
+      "Teste do time contra os líderes e a Elite 4 de cada jogo",
+      "Sugestões por IA, conferidas pelo servidor antes de aplicar",
+      "Aplicativo instalável que funciona sem internet",
+    ],
+    site: "https://dex-lab.vercel.app",
+    capa: "/capas/dex-lab.webp",
+    fundo: "#f8d3d6",
+  },
+  {
+    slug: "paletai",
+    titulo: "Paletaí",
+    resumo: "Você descreve o clima de um site em português e leva cores, fontes e o código pronto.",
+    feitos: [
+      "Contraste corrigido em código para o texto continuar legível",
+      "44 climas respondem na hora; a IA só entra nos inéditos",
+      "Paleta inteira guardada no link, sem conta nem banco",
+    ],
+    site: "https://paletai.vercel.app",
+    capa: "/capas/paletai.webp",
+    fundo: "#e4e0d6",
+  },
+  {
+    slug: "ruins_of_aether",
+    titulo: "Ruins of Aether",
+    resumo: "RPG narrativo sombrio em que poupar ou atacar muda o destino da história.",
+    feitos: [
+      "5 capítulos e 3 finais, direto no navegador",
+      "Combate que também pode ser vencido pela empatia",
+      "Nasceu em Python, no terminal, e ganhou versão web",
+    ],
+    site: "https://ruins-of-aether-opal.vercel.app",
+    capa: "/capas/ruins-of-aether.webp",
+    fundo: "#2b2110",
+    claro: true,
+  },
+];
+
+/** Tecnologias, por área. */
 export const skillGroups = [
   {
     title: "Front-end",
@@ -72,36 +132,25 @@ export type TimelineItem = {
   title: string;
   place: string;
   description: string;
-  current?: boolean;
   kind: "trabalho" | "formação";
 };
 
 export const timeline: TimelineItem[] = [
   {
-    period: "Jan 2026 — Dez 2026",
+    period: "Janeiro a dezembro de 2026",
     title: "Estagiário de TI",
     place: "Secretaria de Saúde de Moreno",
     // Ajuste a descrição com as atividades que você realiza no estágio.
     description:
       "Atuação no setor de TI da Secretaria Municipal de Saúde, apoiando a equipe e os sistemas usados no dia a dia.",
-    current: true,
     kind: "trabalho",
   },
   {
-    period: "Em andamento",
+    period: "Concluído em 2026",
     title: "Bacharelado em Sistemas de Informação",
-    place: "UNIFACOL — Vitória de Santo Antão",
+    place: "UNIFACOL, Vitória de Santo Antão",
     description:
       "Formação em desenvolvimento de software, banco de dados, redes e gestão de sistemas.",
-    current: true,
-    kind: "formação",
-  },
-  {
-    period: "Abr 2025",
-    title: "10º Sintonia — Semana de SI",
-    place: "UNIFACOL",
-    description:
-      "Minicursos de desenvolvimento web básico (HTML, CSS e JavaScript) e full stack com frameworks modernos.",
     kind: "formação",
   },
 ];
@@ -151,7 +200,7 @@ export const certificates: Certificate[] = [
     file: "/certificados/impacta-front-end-frameworks.pdf",
   },
   {
-    title: "N8N — Fundamentos",
+    title: "N8N: Fundamentos",
     issuer: "Impacta",
     date: "2026-03-24",
     hours: 5,

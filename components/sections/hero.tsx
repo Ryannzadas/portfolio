@@ -1,106 +1,56 @@
-import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import { ArrowDown } from "lucide-react";
 import { profile } from "@/content/dados";
-import { SplitText } from "@/components/motion/split-text";
-import { Typewriter } from "@/components/motion/typewriter";
-import { Magnetic } from "@/components/motion/magnetic";
-import { LazyHeroCanvas } from "@/components/effects/lazy-effects";
-import { SectionLink } from "@/components/layout/nav-link";
-import { buttonClasses } from "@/components/ui/button";
 
-/** Atraso (s) de cada elemento do hero depois do nome. */
-const d = (seconds: number) => ({ "--d": `${seconds}s` }) as React.CSSProperties;
+/** Miniatura de um projeto encaixada no meio da frase. */
+function Janela({ capa, site, nome, foco, zoom, atraso }: { capa: string; site: string; nome: string; foco: string; zoom: number; atraso: number }) {
+  return (
+    <a
+      href={site}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={`Abrir ${nome}`}
+      title={nome}
+      className="janela abrir"
+      style={{ "--foco": foco, "--zoom": zoom, "--d": `${atraso}s` } as React.CSSProperties}
+    >
+      <Image src={capa} alt="" width={640} height={400} sizes="420px" priority />
+    </a>
+  );
+}
 
 export function Hero() {
   return (
     <section
-      data-hero=""
-      aria-labelledby="hero-title"
-      className="relative flex min-h-[100svh] flex-col overflow-hidden px-4 pb-8 pt-28 md:px-8 md:pt-32"
+      aria-labelledby="titulo"
+      className="mx-auto flex min-h-[min(calc(100svh-4.5rem),52rem)] max-w-7xl flex-col gap-10 px-5 pb-14 pt-[18svh] md:px-10 md:pt-[16svh]"
     >
-      {/* Fundo: grade de pontos interativa + gradiente flutuante */}
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div className="hero-blob absolute left-1/2 top-1/3 h-[60vmax] w-[60vmax] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,var(--accent-soft)_0%,transparent_60%)]" />
-        <LazyHeroCanvas />
-      </div>
-
-      <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col">
-        {/* Linha de metadados */}
-        <div
-          className="intro-fade flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-muted"
-          style={d(0.6)}
-        >
-          <span className="flex items-center gap-2">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:hidden" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
-            </span>
-            Disponível para oportunidades
-          </span>
-          <span className="hidden sm:inline">
-            {profile.location} · {profile.coordinates}
-          </span>
-        </div>
-
-        {/* Nome */}
-        <div className="flex flex-1 flex-col justify-center py-12">
-          <p className="intro-fade mb-4 font-mono text-sm text-muted md:mb-6" style={d(0.1)}>
-            Olá, eu sou
-          </p>
-          <h1
-            id="hero-title"
-            className="font-display font-semibold leading-[0.88] tracking-[-0.055em]"
-          >
-            <SplitText text="João Ryan" className="block text-[clamp(3.6rem,15vw,13.5rem)]" />
-            <span className="flex flex-wrap items-baseline gap-x-4">
-              <SplitText
-                text="da Silva Santos"
-                startIndex={9}
-                className="text-outline text-[clamp(2.2rem,8.4vw,7.5rem)] font-medium"
-              />
-              <span
-                className="intro-fade inline-block h-[clamp(0.6rem,1.6vw,1.2rem)] w-[clamp(0.6rem,1.6vw,1.2rem)] rounded-full bg-accent"
-                style={d(0.75)}
-                aria-hidden="true"
-              />
-            </span>
-          </h1>
-
-          <div className="mt-10 grid gap-10 md:mt-14 md:grid-cols-[1fr_auto] md:items-end">
-            <div className="max-w-xl">
-              <p className="intro-fade font-display text-xl text-muted md:text-2xl" style={d(0.7)}>
-                <Typewriter words={profile.roles} />
-              </p>
-              {/* Sem animação de entrada: é o maior texto do hero e precisa pintar no 1º frame (LCP). */}
-              <p className="mt-4 max-w-md text-base leading-relaxed text-muted">{profile.tagline}</p>
-            </div>
-
-            <div className="intro-fade flex flex-wrap gap-3" style={d(0.85)}>
-              <Magnetic>
-                <SectionLink section="projetos" className={buttonClasses("primary")} data-cursor-label="Ver">
-                  Ver projetos
-                  <ArrowDownRight className="h-4 w-4 transition-transform duration-300 group-hover:rotate-[-45deg]" />
-                </SectionLink>
-              </Magnetic>
-              <Magnetic>
-                <SectionLink section="contato" className={buttonClasses("outline")}>
-                  Entrar em contato
-                  <ArrowUpRight className="h-4 w-4" />
-                </SectionLink>
-              </Magnetic>
-            </div>
-          </div>
-        </div>
-
-        {/* Indicador de scroll */}
-        <div
-          className="intro-fade flex items-end justify-between font-mono text-[11px] uppercase tracking-[0.2em] text-muted"
-          style={d(1)}
-        >
-          <span className="flex items-center gap-3">
-            <span className="scroll-line relative block h-10 w-px overflow-hidden bg-line" aria-hidden="true" />
-            Role para explorar
-          </span>
-          <span className="hidden sm:inline">Sistemas de Informação · UNIFACOL</span>
+      <h1 id="titulo" className="frase max-w-[17.5em] font-display font-bold text-balance">
+        <span className="block">
+          Oi, eu sou o <span className="whitespace-nowrap text-accent">{profile.shortName}</span>.
+        </span>{" "}
+        Faço{" "}
+        <span className="whitespace-nowrap">
+          <Janela capa="/capas/agendai.webp" site="https://agendai-br.vercel.app" nome="Agendaí" foco="99% 11%" zoom={2.2} atraso={0.15} /> sites,
+        </span>{" "}
+        <span className="whitespace-nowrap">
+          <Janela capa="/capas/dex-lab.webp" site="https://dex-lab.vercel.app" nome="Dex Lab" foco="86% 44%" zoom={2} atraso={0.3} /> ferramentas
+        </span>{" "}
+        <span className="whitespace-nowrap">
+          e <Janela capa="/capas/ruins-of-aether.webp" site="https://ruins-of-aether-opal.vercel.app" nome="Ruins of Aether" foco="50% 24%" zoom={1.7} atraso={0.45} /> jogos.
+        </span>
+      </h1>
+      <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+        <p className="max-w-xl text-lg leading-relaxed text-muted md:text-xl">
+          {profile.tagline} Moro em {profile.location}, e estou disponível para oportunidades.
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <a href="#projetos" className="btn btn-cheio">
+            Ver projetos <ArrowDown aria-hidden="true" />
+          </a>
+          <a href="#contato" className="btn btn-leve">
+            Vamos conversar
+          </a>
         </div>
       </div>
     </section>

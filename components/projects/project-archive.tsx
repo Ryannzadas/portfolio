@@ -1,95 +1,60 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import { useState } from "react";
 import type { Project } from "@/lib/github";
-import { usePointerEffects } from "@/lib/hooks";
-import { ProjectCover } from "./project-cover";
-import { LazyProjectModal } from "./lazy-modal";
+import { cn } from "@/lib/utils";
+import { ReadmeButton } from "./readme-button";
 
-/**
- * Lista editorial de projetos. No desktop, passar o mouse sobre uma linha
- * mostra a capa do projeto flutuando junto ao cursor.
- */
+const TODOS = "Todos";
+
+/** Todos os projetos, com filtro pela linguagem principal. */
 export function ProjectArchive({ projects }: { projects: Project[] }) {
-  const [active, setActive] = useState<Project | null>(null);
-  const [hovered, setHovered] = useState<Project | null>(null);
-  const listRef = useRef<HTMLUListElement>(null);
-  const pointerEnabled = usePointerEffects();
-
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-  const sx = useSpring(x, { stiffness: 200, damping: 25 });
-  const sy = useSpring(y, { stiffness: 200, damping: 25 });
-
-  const onMove = (e: React.PointerEvent) => {
-    if (!listRef.current) return;
-    const rect = listRef.current.getBoundingClientRect();
-    x.set(e.clientX - rect.left);
-    y.set(e.clientY - rect.top);
-  };
+  const [filtro, setFiltro] = useState(TODOS);
+  const linguagens = [...new Set(projects.map((p) => p.language).filter((l) => l !== null))];
+  const quantos = (l: string) => (l === TODOS ? projects.length : projects.filter((p) => p.language === l).length);
+  const visiveis = filtro === TODOS ? projects : projects.filter((p) => p.language === filtro);
 
   return (
     <>
-      <ul
-        ref={listRef}
-        onPointerMove={onMove}
-        onPointerLeave={() => setHovered(null)}
-        className="relative border-t border-line"
-      >
-        {projects.map((project, i) => (
-          <li key={project.id} className="border-b border-line">
-            <button
-              type="button"
-              onClick={() => setActive(project)}
-              onPointerEnter={() => setHovered(project)}
-              onFocus={() => setHovered(null)}
-              data-cursor-label="Abrir"
-              className="group grid w-full grid-cols-[auto_1fr_auto] items-center gap-4 py-7 text-left transition-colors md:grid-cols-[60px_1fr_auto_auto] md:gap-8 md:py-10"
-            >
-              <span className="font-mono text-sm text-accent">{String(i + 1).padStart(2, "0")}</span>
-              <span className="min-w-0">
-                <span className="block font-display text-[clamp(1.8rem,5vw,4.5rem)] font-semibold leading-none tracking-[-0.04em] transition-transform duration-500 ease-out-expo group-hover:translate-x-3">
-                  {project.title}
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar por linguagem">
+        {[TODOS, ...linguagens].map((l) => (
+          <button
+            key={l}
+            type="button"
+            aria-pressed={filtro === l}
+            onClick={() => setFiltro(l)}
+            className={cn("btn", filtro === l ? "btn-cheio" : "btn-leve")}
+          >
+            {l} <span className="opacity-75">{quantos(l)}</span>
+          </button>
+        ))}
+      </div>
+      <ul className="mt-8 grid gap-x-6 gap-y-10 md:grid-cols-2">
+        {visiveis.map((p) => (
+          <li key={p.id} className="flex flex-col">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-[1.5rem] bg-surface-2">
+              {p.image ? (
+                <Image src={p.image} alt={`Tela do ${p.title}`} fill sizes="(min-width: 768px) 600px, 92vw" className="object-cover object-top" />
+              ) : (
+                <span aria-hidden="true" className="grid h-full place-items-center px-6 text-center font-display text-3xl font-bold text-accent md:text-4xl">
+                  {p.title}
                 </span>
-                <span className="mt-3 block truncate text-sm text-muted md:hidden">{project.description}</span>
-              </span>
-              <span className="hidden font-mono text-xs text-muted md:block">
-                {project.languages.slice(0, 3).join(" · ")}
-              </span>
-              <span className="grid h-12 w-12 place-items-center rounded-full border border-line transition-all duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-accent-fg">
-                <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:rotate-45" aria-hidden="true" />
-              </span>
-            </button>
+              )}
+            </div>
+            <h2 className="mt-5 font-display text-2xl font-bold md:text-3xl">{p.title}</h2>
+            <p className="mt-2 max-w-[60ch] text-muted">{p.description}</p>
+            <div className="mt-5 flex flex-wrap gap-2.5">
+              {p.homepage && (
+                <a href={p.homepage} target="_blank" rel="noreferrer" className="btn btn-cheio">
+                  Abrir site<span className="sr-only"> do {p.title}</span>
+                </a>
+              )}
+              <ReadmeButton project={p} className="btn btn-leve" />
+            </div>
           </li>
         ))}
-
-        {/* Prévia flutuante (decorativa) */}
-        {pointerEnabled && (
-          <motion.div
-            aria-hidden="true"
-            style={{ x: sx, y: sy }}
-            className="pointer-events-none absolute left-0 top-0 z-10 hidden md:block"
-          >
-            <AnimatePresence>
-              {hovered && (
-                <motion.div
-                  key={hovered.id}
-                  initial={{ opacity: 0, scale: 0.8, rotate: -4 }}
-                  animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                  exit={{ opacity: 0, scale: 0.8 }}
-                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                  className="absolute -translate-x-1/2 -translate-y-1/2"
-                >
-                  <ProjectCover project={hovered} className="h-[220px] w-[340px] rounded-2xl shadow-2xl" sizes="340px" />
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </motion.div>
-        )}
       </ul>
-      <LazyProjectModal project={active} onClose={() => setActive(null)} />
     </>
   );
 }

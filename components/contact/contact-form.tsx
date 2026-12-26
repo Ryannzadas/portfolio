@@ -2,11 +2,8 @@
 
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { ArrowUpRight, CheckCircle2, Loader2 } from "lucide-react";
+import { CheckCircle2, Loader2 } from "lucide-react";
 import { profile } from "@/content/dados";
-import { cn } from "@/lib/utils";
-import { Magnetic } from "@/components/motion/magnetic";
-import { buttonClasses } from "@/components/ui/button";
 
 type FormValues = {
   name: string;
@@ -59,7 +56,7 @@ export function ContactForm() {
     if (values._gotcha) return;
 
     if (!FORMSPREE_ID) {
-      const subject = encodeURIComponent(`Contato pelo portfólio — ${values.name}`);
+      const subject = encodeURIComponent(`Contato pelo portfólio: ${values.name}`);
       const body = encodeURIComponent(`${values.message}\n\n${values.name} (${values.email})`);
       window.location.assign(`mailto:${profile.email}?subject=${subject}&body=${body}`);
       return;
@@ -80,19 +77,19 @@ export function ContactForm() {
   };
 
   return (
-    <div className="relative rounded-[28px] border border-line bg-surface/70 p-6 backdrop-blur md:p-10">
+    <div className="cartao rounded-[1.5rem] bg-surface p-6 text-fg md:p-8">
         {status === "success" ? (
           <div
-            className="form-swap flex min-h-[420px] flex-col items-start justify-center gap-5"
+            className="flex min-h-[420px] flex-col items-start justify-center gap-5"
             role="status"
           >
             <CheckCircle2 className="h-12 w-12 text-accent" aria-hidden="true" />
-            <p className="font-display text-3xl font-semibold">Mensagem enviada!</p>
+            <p className="font-display text-3xl font-bold">Mensagem enviada!</p>
             <p className="max-w-sm text-muted">Obrigado pelo contato. Vou responder no seu e-mail o quanto antes.</p>
             <button
               type="button"
               onClick={() => setStatus("idle")}
-              className="text-sm text-accent underline underline-offset-4"
+              className="link min-h-11"
             >
               Enviar outra mensagem
             </button>
@@ -101,7 +98,7 @@ export function ContactForm() {
           <form
             onSubmit={handleSubmit(onSubmit)}
             noValidate
-            className="space-y-7"
+            className="space-y-5"
             aria-label="Formulário de contato"
           >
             <Field label="Seu nome" id="name" error={errors.name?.message}>
@@ -113,7 +110,7 @@ export function ContactForm() {
                 {...register("name", rules.name)}
                 aria-invalid={Boolean(errors.name)}
                 aria-describedby={errors.name ? "name-error" : undefined}
-                className={inputClasses(Boolean(errors.name))}
+                className="campo"
               />
             </Field>
 
@@ -127,7 +124,7 @@ export function ContactForm() {
                 {...register("email", rules.email)}
                 aria-invalid={Boolean(errors.email)}
                 aria-describedby={errors.email ? "email-error" : undefined}
-                className={inputClasses(Boolean(errors.email))}
+                className="campo"
               />
             </Field>
 
@@ -139,7 +136,7 @@ export function ContactForm() {
                 {...register("message", rules.message)}
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? "message-error" : undefined}
-                className={cn(inputClasses(Boolean(errors.message)), "resize-none")}
+                className="campo resize-none"
               />
             </Field>
 
@@ -149,35 +146,21 @@ export function ContactForm() {
               <input id="_gotcha" type="text" tabIndex={-1} autoComplete="off" {...register("_gotcha")} />
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-              <p role="alert" className="text-sm text-red-500 dark:text-red-400">
-                {status === "error" && "Não foi possível enviar agora. Tente de novo ou me chame por e-mail."}
-              </p>
-              <Magnetic>
-                <button type="submit" disabled={isSubmitting} className={buttonClasses("primary", "px-8 py-4")}>
-                  {isSubmitting ? (
-                    <>
-                      Enviando <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                    </>
-                  ) : (
-                    <>
-                      Enviar mensagem
-                      <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:rotate-45" aria-hidden="true" />
-                    </>
-                  )}
-                </button>
-              </Magnetic>
-            </div>
+            <p role="alert" className="font-semibold text-erro empty:hidden">
+              {status === "error" && "Não foi possível enviar agora. Tente de novo ou me chame por e-mail."}
+            </p>
+            <button type="submit" disabled={isSubmitting} className="btn btn-cheio w-full">
+              {isSubmitting ? (
+                <>
+                  Enviando <Loader2 className="animate-spin" aria-hidden="true" />
+                </>
+              ) : (
+                "Enviar mensagem"
+              )}
+            </button>
           </form>
         )}
     </div>
-  );
-}
-
-function inputClasses(invalid: boolean) {
-  return cn(
-    "w-full border-0 border-b bg-transparent px-0 py-3 text-lg text-fg placeholder:text-muted transition-colors focus:outline-none focus-visible:outline-none",
-    invalid ? "border-red-500 dark:border-red-400" : "border-line focus:border-accent",
   );
 }
 
@@ -194,12 +177,12 @@ function Field({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
+      <label htmlFor={id} className="mb-2 block font-semibold">
         {label}
       </label>
       {children}
       {error && (
-        <p id={`${id}-error`} className="form-swap mt-2 text-sm text-red-500 dark:text-red-400">
+        <p id={`${id}-error`} className="mt-2 font-semibold text-erro">
           {error}
         </p>
       )}

@@ -1,11 +1,7 @@
 import { cacheLife } from "next/cache";
-import { ArrowUpRight } from "lucide-react";
 import { profile, socials } from "@/content/dados";
-import { Magnetic } from "@/components/motion/magnetic";
-import { LocalTime } from "./local-time";
-import { BackToTop } from "./back-to-top";
 
-/** Ano atual em cache (renova diariamente) — exigência do modelo Cache Components. */
+/** Ano atual em cache (renova diariamente), exigência do modelo Cache Components. */
 async function CurrentYear() {
   "use cache";
   cacheLife("days");
@@ -14,58 +10,30 @@ async function CurrentYear() {
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-line px-4 pb-6 pt-20 md:px-8">
-      <div className="mx-auto max-w-7xl">
-        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
-          <div>
-            <p className="max-w-sm font-display text-2xl leading-tight md:text-3xl">
-              Aberto a estágios, freelas e projetos que me façam aprender.
-            </p>
-          </div>
-
-          <div>
-            <p className="mb-4 font-mono text-xs uppercase tracking-[0.25em] text-muted">Redes</p>
-            <ul className="space-y-2">
-              {socials.map((s) => (
-                <li key={s.label}>
-                  <a
-                    href={s.href}
-                    target={s.icon === "mail" ? undefined : "_blank"}
-                    rel="noreferrer"
-                    className="group inline-flex items-center gap-1 text-fg transition-colors hover:text-accent"
-                  >
-                    {s.label}
-                    <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <p className="mb-4 font-mono text-xs uppercase tracking-[0.25em] text-muted">Local</p>
-            <p>{profile.location}</p>
-            <LocalTime className="mt-1 block font-mono text-sm" />
-          </div>
-        </div>
-
-        {/* Assinatura gigante */}
-        <p
-          aria-hidden="true"
-          className="mt-20 select-none whitespace-nowrap text-center font-display text-[18.5vw] font-bold leading-[0.8] tracking-[-0.06em] text-transparent [-webkit-text-stroke:1px_var(--line)] xl:text-[16.5rem]"
-        >
-          {profile.shortName}
-        </p>
-
-        <div className="mt-8 flex flex-col-reverse items-center justify-between gap-4 border-t border-line pt-6 text-sm text-muted sm:flex-row">
-          <p>
-            © <CurrentYear /> {profile.name}
-          </p>
-          <Magnetic>
-            <BackToTop />
-          </Magnetic>
-        </div>
-      </div>
+    <footer className="mx-auto flex max-w-7xl flex-col gap-6 px-5 pb-10 pt-12 text-muted md:flex-row md:items-center md:justify-between md:px-10">
+      <p>
+        © <CurrentYear /> {profile.name}
+      </p>
+      <ul className="flex flex-wrap gap-x-6">
+        {socials.map((s) => (
+          <li key={s.label}>
+            <a
+              href={s.href}
+              target={s.icon === "mail" ? undefined : "_blank"}
+              rel="noreferrer"
+              className="flex min-h-11 items-center font-semibold hover:text-fg"
+            >
+              {s.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a href="https://hydra-labs-studio.vercel.app" target="_blank" rel="noreferrer" className="w-fit rounded-full">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/hydra-labs-selo-claro.svg" alt="Desenvolvido por Hydra Labs" width={196} height={28} className="dark:hidden" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/hydra-labs-selo-escuro.svg" alt="Desenvolvido por Hydra Labs" width={196} height={28} className="hidden dark:block" />
+      </a>
     </footer>
   );
 }

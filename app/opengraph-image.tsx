@@ -1,11 +1,14 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
-export const alt = "João Ryan da Silva Santos — Desenvolvedor Web";
+export const alt = "João Ryan, desenvolvedor web";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-/** Imagem gerada para compartilhamento em redes sociais (Open Graph / Twitter). */
-export default function OpenGraphImage() {
+/** Imagem de compartilhamento (WhatsApp, LinkedIn etc.). */
+export default async function OpenGraphImage() {
+  const fonte = await readFile(join(process.cwd(), "assets/Gabarito-Bold.ttf"));
   return new ImageResponse(
     (
       <div
@@ -16,25 +19,15 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          background: "#09090b",
-          backgroundImage:
-            "radial-gradient(circle at 15% 10%, rgba(176,124,255,0.35), transparent 45%), radial-gradient(circle at 90% 100%, rgba(217,70,239,0.18), transparent 50%)",
-          color: "#ededef",
+          background: "#784aeb",
+          color: "#ffffff",
+          fontFamily: "Gabarito",
         }}
       >
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 24, color: "#8d8d98" }}>
-          <span>PORTFÓLIO</span>
-          <span>Moreno, PE</span>
-        </div>
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 150, fontWeight: 700, letterSpacing: -8, lineHeight: 0.9 }}>João Ryan</div>
-          <div style={{ display: "flex", alignItems: "center", gap: 20, marginTop: 28, fontSize: 40, color: "#8d8d98" }}>
-            <div style={{ width: 18, height: 18, borderRadius: 999, background: "#b07cff" }} />
-            Desenvolvedor Web · Sistemas de Informação
-          </div>
-        </div>
+        <div style={{ fontSize: 104, letterSpacing: -3, lineHeight: 1.05 }}>Oi, eu sou o João Ryan. Faço sites, ferramentas e jogos.</div>
+        <div style={{ display: "flex", fontSize: 38, color: "#fffdf0" }}>Desenvolvedor web em Moreno, PE</div>
       </div>
     ),
-    size,
+    { ...size, fonts: [{ name: "Gabarito", data: fonte, weight: 700, style: "normal" }] },
   );
 }

@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   // Cache Components: dados do GitHub ficam no "static shell" e revalidam via `use cache` + cacheLife.
+  poweredByHeader: false,
   cacheComponents: true,
   partialPrefetching: true,
   images: {

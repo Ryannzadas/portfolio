@@ -49,14 +49,14 @@ export function ThemeToggle({ className }: { className?: string }) {
       onClick={toggle}
       aria-label={isDark ? "Ativar tema claro" : "Ativar tema escuro"}
       className={cn(
-        "relative grid h-10 w-10 place-items-center rounded-full border border-line text-fg transition-colors hover:border-fg",
+        "relative grid size-11 place-items-center rounded-full bg-surface-2 text-fg",
         className,
       )}
     >
-      <Sun className={cn("h-4 w-4 transition-all duration-500", isDark ? "rotate-0 scale-100" : "rotate-90 scale-0")} />
+      <Sun className={cn("size-5 transition-transform duration-500", isDark ? "rotate-0 scale-100" : "rotate-90 scale-0")} />
       <Moon
         className={cn(
-          "absolute h-4 w-4 transition-all duration-500",
+          "absolute size-5 transition-transform duration-500",
           isDark ? "-rotate-90 scale-0" : "rotate-0 scale-100",
         )}
       />

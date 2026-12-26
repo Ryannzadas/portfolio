@@ -33,16 +33,6 @@ export function prettifyRepoName(name: string) {
     .join(" ");
 }
 
-/** Hash simples e determinístico de uma string (usado para gerar gradientes). */
-export function hashString(value: string) {
-  let hash = 0;
-  for (let i = 0; i < value.length; i++) {
-    hash = (hash << 5) - hash + value.charCodeAt(i);
-    hash |= 0;
-  }
-  return Math.abs(hash);
-}
-
 /** Formata "2025-08-12" como "ago 2025". */
 export function formatMonthYear(iso: string) {
   const [year, month] = iso.split("-").map(Number);
